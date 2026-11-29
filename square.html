@@ -26,100 +26,183 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&family=Geom:wght@700;800&display=swap" rel="stylesheet">
 <style>
+[hidden]{display:none!important}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#141417;--surface:#28282e;--surface-dark:#19191b;--accent:#E8652B;--brand:#FF7300;--gray:#CACACA;--body1:#A9A9B0;--white:#FFF;--dark:#111}
+:root{--bg:#141417;--card:#19191b;--line:#232323;--accent:#E8662B;--brand:#FF7300;--gray:#CACACA;--body1:#A9A9B0;--muted:#8F8F94;--white:#FFF;--dark:#111;--red:#FF5151;--green:#33C759}
 html{scroll-behavior:smooth}
-body{font-family:'Google Sans Flex','Google Sans',sans-serif;background:var(--bg);color:var(--white);-webkit-font-smoothing:antialiased;line-height:1.6}
+body{font-family:'Google Sans Flex','Google Sans',sans-serif;background:var(--bg);color:var(--white);-webkit-font-smoothing:antialiased}
 a{color:var(--brand);text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:800px;margin:0 auto;padding:40px 16px 80px}
-.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:40px;flex-wrap:wrap;gap:16px}
-.logo svg{height:20px;width:auto}
-.top-links{display:flex;gap:20px;font-size:14px;font-weight:500}
-.top-links a{color:var(--gray)}
-h1{font-family:Geom,sans-serif;font-weight:800;font-size:32px;line-height:1.2;margin-bottom:8px}
-.updated{color:var(--body1);font-size:14px;margin-bottom:40px}
-.toc{background:var(--surface);border-radius:12px;padding:20px 24px;margin-bottom:48px}
-.toc h2{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--body1);margin-bottom:12px}
-.toc ol{list-style:none;counter-reset:toc;display:grid;grid-template-columns:1fr;gap:8px}
-.toc li{counter-increment:toc;font-size:15px}
-.toc li::before{content:counter(toc) ". ";color:var(--brand);font-weight:600}
-.toc a{color:var(--white)}
-section{margin-bottom:40px;scroll-margin-top:24px}
-section h2{font-family:Geom,sans-serif;font-weight:700;font-size:22px;line-height:1.3;margin-bottom:16px}
-section p{color:var(--gray);margin-bottom:16px}
-section ul{color:var(--gray);margin:0 0 16px 20px}
-section li{margin-bottom:8px}
-.callout{background:var(--surface);border-left:3px solid var(--brand);border-radius:8px;padding:16px 20px;margin-bottom:16px}
-.callout p{margin-bottom:8px}.callout p:last-child{margin-bottom:0}
-strong{color:var(--white)}
-.foot{border-top:1px solid var(--surface);margin-top:64px;padding-top:24px;font-size:14px;color:var(--body1);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.foot a{color:var(--gray)}
-@media(min-width:600px){.toc ol{grid-template-columns:1fr 1fr}}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:777px;margin:0 auto;padding:32px 16px 0;display:flex;flex-direction:column;gap:40px}
+.eyebrow{font-weight:700;font-size:12px;line-height:16px;color:var(--accent);letter-spacing:.2px}
+.h2{font-family:Geom,sans-serif;font-weight:800;font-size:28px;line-height:34px}
+.note{font-size:12px;line-height:16px;color:var(--body1)}
 
-.lead{color:var(--gray);font-size:18px;margin-bottom:28px}
-.steps{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:36px}
-.step{background:var(--surface);border-radius:12px;padding:16px 20px}
-.step b{display:block;font-family:Geom,sans-serif;font-size:17px;margin-bottom:4px}
-.step span{color:var(--gray);font-size:15px}
-.rates{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:15px}
-.rates th,.rates td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--surface)}
-.rates th{color:var(--body1);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
-.rates td{color:var(--gray)}.rates td:first-child{color:var(--white)}
-.terms{background:var(--surface-dark);border:1px solid var(--surface);border-radius:12px;padding:20px 22px;max-height:420px;overflow:auto;margin-bottom:24px}
-.terms h3{font-family:Geom,sans-serif;font-size:17px;margin:18px 0 8px}.terms h3:first-child{margin-top:0}
-.terms p,.terms li{color:var(--gray);font-size:15px}.terms p{margin-bottom:10px}.terms ul,.terms ol{margin:0 0 10px 20px}
-.form{background:var(--surface);border-radius:16px;padding:22px;display:grid;gap:14px}
-.form label{font-size:14px;font-weight:600;display:grid;gap:6px}
-.form input[type=text],.form input[type=email],.form input[type=tel]{font:inherit;font-weight:400;color:var(--white);background:var(--surface-dark);border:1px solid #3a3a42;border-radius:10px;padding:12px 14px;min-height:48px}
-.form input:focus{outline:2px solid var(--brand);outline-offset:1px}
-.agree{display:flex !important;grid-template-columns:none;align-items:flex-start;gap:10px;font-weight:500 !important;color:var(--gray)}
-.agree input{width:22px;height:22px;margin-top:2px;accent-color:var(--brand);flex:none}
-.btn{font:inherit;font-weight:700;font-size:17px;background:var(--white);color:var(--dark);border:0;border-radius:12px;min-height:52px;cursor:pointer}
-.btn:disabled{opacity:.5;cursor:default}
-.err{color:#FF5151;font-size:14px;min-height:20px}
-.fine{color:var(--body1);font-size:13px}
-.result{border-radius:16px;padding:24px;margin-bottom:32px;display:none}
-.result.show{display:block}.result h2{font-family:Geom,sans-serif;font-size:24px;margin-bottom:8px}.result p{color:var(--gray)}
-.result.ok{background:#1d3324;border:1px solid #33C759}.result.bad{background:#3a1f1f;border:1px solid #FF5151}
-.draft{background:#3a2a12;border:1px solid var(--brand);color:var(--gray);border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:24px}
-@media(min-width:700px){.steps{grid-template-columns:1fr 1fr 1fr}}
+/* nav */
+.nav{display:flex;align-items:center;gap:24px}
+.nav .logo svg{width:180px;height:auto;display:block}
+.nav .ask{margin-left:auto;font-size:14px;line-height:20px;color:var(--gray);text-align:right}
+.nav .ask a{color:var(--white);font-weight:500;white-space:nowrap}
+
+/* result banner after Square sends the owner back */
+.result{border-radius:16px;padding:24px;display:none}
+.result.show{display:block}.result h2{font-family:Geom,sans-serif;font-size:24px;line-height:32px;margin-bottom:8px}.result p{color:var(--gray);line-height:24px}
+.result.ok{background:#1d3324;border:1px solid var(--green)}.result.bad{background:#3a1f1f;border:1px solid var(--red)}
+
+/* hero */
+.hero{display:flex;flex-direction:column;gap:24px}
+.hero-copy{display:flex;flex-direction:column;gap:20px}
+.hero h1{font-family:Geom,sans-serif;font-weight:800;font-size:44px;line-height:46px}
+.hero-copy p{font-size:16px;line-height:24px;color:var(--gray)}
+.hero-img{position:relative;width:318px;height:268px;margin:0 auto;flex:none}
+.pair{position:absolute;left:3px;top:19px;display:flex;align-items:center;gap:4px}
+.pair .badge{width:64px;height:64px;border-radius:50%;border:1px solid var(--white);background:#000;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pair .badge img{width:100%;height:100%;object-fit:cover}
+.pair .badge img.stack{width:47px;height:auto;object-fit:contain}
+.pair .dot{width:16px;height:16px;border-radius:50%;background:var(--white)}
+.hero-img .sidekick{position:absolute;right:0;bottom:3px;width:249px;height:240px}
+
+/* three cards */
+.cards{display:grid;grid-template-columns:1fr;gap:12px}
+.card{background:var(--card);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-family:Geom,sans-serif;font-weight:700;font-size:18px;line-height:24px}
+.card p{font-size:14px;line-height:20px;color:var(--gray)}
+.cards-note{margin-top:-28px}
+
+/* rates */
+.rates-wrap{display:flex;flex-direction:column;gap:20px}
+.rates-head{display:flex;flex-direction:column;gap:8px}
+.rate-table{background:var(--card);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:30% 38.6% 31.4%}
+.rate-table{grid-template-rows:auto repeat(3,auto)}
+/* each column spans the four shared rows, so labels and percentages line up */
+.rate-col{display:grid;grid-row:1/5;grid-template-rows:subgrid}
+.rate-col.hl{background:var(--line)}
+.rate-col>div{padding:20px 14px;min-height:62px;display:flex;flex-direction:column;justify-content:center}
+.rate-col>.th{min-height:76px;justify-content:flex-start;gap:4px;font-size:12px;line-height:16px;color:var(--gray)}
+.rate-col>.th b{font-weight:700}
+.rate-col.hl>.th b{color:var(--accent)}
+.rate-col .label{font-size:15px;line-height:24px;color:var(--gray)}
+.rate-col .pct{font-family:Geom,sans-serif;font-weight:800;font-size:24px;line-height:32px}
+.rates-notes{display:flex;flex-direction:column;gap:6px}
+
+/* terms */
+.terms-wrap{display:flex;flex-direction:column;gap:16px}
+.terms-title{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.terms-title .note{text-align:right}
+.terms{background:var(--card);border-radius:16px;padding:24px;max-height:420px;overflow:auto;font-size:14px;line-height:20px;color:var(--gray)}
+.terms:focus{outline:2px solid var(--brand);outline-offset:2px}
+.terms p{margin-bottom:16px}
+.terms h3{font-weight:700;font-size:16px;line-height:24px;color:var(--white);margin:20px 0 12px;padding-top:20px;border-top:1px solid var(--line)}
+.terms h3:first-of-type{margin-top:4px}
+.terms ul,.terms ol{margin:0 0 16px 20px}
+.terms li{margin-bottom:8px}
+.terms strong{color:var(--white)}
+.terms .rates{width:100%;border-collapse:collapse;margin:4px 0 16px}
+.terms .rates th,.terms .rates td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+.terms .rates th{color:var(--body1);font-weight:600;font-size:12px}
+
+/* form */
+.form{background:var(--card);border-radius:20px;padding:24px 16px;display:flex;flex-direction:column;gap:20px;scroll-margin-top:24px}
+.fields{display:grid;grid-template-columns:1fr;gap:20px}
+.field{display:flex;flex-direction:column;gap:4px;font-size:12px;line-height:16px}
+.field input{font:inherit;font-size:16px;line-height:24px;color:var(--white);background:var(--line);border:1px solid transparent;border-radius:12px;padding:12px 16px;width:100%}
+.field input::placeholder{color:var(--muted)}
+.field input:focus{outline:none;border-color:var(--accent)}
+.agree{display:flex;align-items:flex-start;gap:8px;border:1px solid var(--line);border-radius:4px;padding:10px;font-size:14px;line-height:20px;cursor:pointer}
+.agree input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin:0;border:2px solid var(--line);border-radius:4px;background:var(--bg);cursor:pointer;display:grid;place-content:center}
+.agree input:checked{background:var(--brand);border-color:var(--brand)}
+.agree input:checked::after{content:'';width:5px;height:10px;border:solid var(--white);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.agree input:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.err{color:var(--red);font-size:14px;line-height:20px}
+.err:empty{display:none}
+.next{font-size:16px;line-height:24px;text-align:center}
+.btn{font:inherit;font-weight:600;font-size:16px;line-height:24px;background:var(--white);color:var(--dark);border:0;border-radius:12px;padding:12px 16px;width:100%;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+
+/* footer */
+.ft{border-top:1px solid var(--line);margin-top:0;padding:16px 0 calc(16px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:16px}
+.ft img{height:57px;width:auto}
+.ft-r{display:flex;flex-direction:column;gap:5px;align-items:flex-end;font-size:14px;line-height:20px;text-align:right}
+.ft-r .cp,.ft-r .lg,.ft-r .lg a{color:var(--gray)}
+
+@media(min-width:700px){
+  .wrap{padding:32px 24px 0}
+  .hero{flex-direction:row;align-items:center;justify-content:space-between}
+  .hero-copy{max-width:402px}
+  .hero h1{font-size:56px;line-height:58px}
+  .hero-img{margin:0}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .card{min-height:192px}
+  .rate-col>div{padding:20px}
+  .rate-col .label{font-size:16px}
+  .form{padding:32px}
+  .fields{grid-template-columns:1fr 1fr}
+  .ft img{height:68px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top">
-    <a href="/" class="logo"><svg width="180" height="17" viewBox="0 0 218 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M206.834 3.24c1.95 0 3.505.6 4.667 1.8 1.182 1.202 1.772 3.014 1.772 5.436v9.216h-6.675v-8.064c0-1.851-.601-2.777-1.802-2.777-.63 0-1.142.237-1.536.71-.374.472-.561 1.22-.561 2.245v7.886h-6.676v-8.064c0-1.851-.6-2.777-1.802-2.777-.63 0-1.142.237-1.536.71-.374.472-.561 1.22-.561 2.245v7.886h-6.676V3.535l6.351.615v.891c1.201-1.201 2.727-1.802 4.578-1.802 1.083 0 2.058.207 2.925.62.866.394 1.575 1.005 2.126 1.832.65-.788 1.438-1.388 2.363-1.802.926-.433 1.94-.65 3.043-.65Z" fill="#fff"/><path d="M156.855 3.24c1.989 0 3.584.6 4.786 1.8 1.22 1.202 1.831 3.014 1.831 5.436v9.216h-6.676v-8.064c0-1.851-.659-2.777-1.979-2.777-.748 0-1.359.266-1.831.8-.453.511-.68 1.329-.68 2.451v7.59h-6.675V3.535l6.35.615v.98c.63-.63 1.359-1.103 2.186-1.418a6.888 6.888 0 0 1 2.688-.473Z" fill="#fff"/><path d="M136.295 3.24c1.95 0 3.506.6 4.668 1.8 1.181 1.202 1.772 3.014 1.772 5.436v9.216h-6.676v-8.064c0-1.851-.6-2.777-1.802-2.777-.63 0-1.142.237-1.536.71-.374.472-.561 1.22-.561 2.245v7.886h-6.676v-8.064c0-1.851-.6-2.777-1.801-2.777-.631 0-1.143.237-1.536.71-.375.472-.562 1.22-.562 2.245v7.886h-6.676V3.535l6.35.615v.891c1.202-1.201 2.728-1.802 4.579-1.802 1.083 0 2.058.207 2.924.62.867.394 1.576 1.005 2.127 1.832.65-.788 1.438-1.388 2.363-1.802.926-.433 1.94-.65 3.043-.65Z" fill="#fff"/><path d="M86.932 3.24c1.99 0 3.585.6 4.786 1.8 1.22 1.202 1.831 3.014 1.831 5.436v9.216h-6.676v-8.064c0-1.851-.66-2.777-1.979-2.777-.749 0-1.359.266-1.831.8-.454.511-.68 1.329-.68 2.451v7.59h-6.676V3.535l6.351.615v.98c.63-.63 1.358-1.103 2.186-1.418a6.888 6.888 0 0 1 2.688-.473Z" fill="#fff"/><path d="M66.372 3.24c1.95 0 3.506.6 4.668 1.8 1.181 1.202 1.772 3.014 1.772 5.436v9.216h-6.676v-8.064c0-1.851-.6-2.777-1.802-2.777-.63 0-1.142.237-1.536.71-.374.472-.561 1.22-.561 2.245v7.886h-6.676v-8.064c0-1.851-.6-2.777-1.801-2.777-.631 0-1.143.237-1.536.71-.375.472-.562 1.22-.562 2.245v7.886H44.987V3.535l6.35.615v.891c1.202-1.201 2.728-1.802 4.579-1.802 1.083 0 2.058.207 2.924.62.867.394 1.576 1.005 2.127 1.832.65-.788 1.438-1.388 2.363-1.802.926-.433 1.94-.65 3.043-.65Z" fill="#fff"/><path d="M15.163 3.24c1.989 0 3.584.6 4.785 1.8 1.221 1.202 1.832 3.014 1.832 5.436v9.216H15.104v-8.064c0-1.851-.66-2.777-1.98-2.777-.748 0-1.358.266-1.831.8-.453.511-.68 1.329-.68 2.451v7.59H3.939V3.535l6.35.615v.98c.63-.63 1.359-1.103 2.186-1.418a6.888 6.888 0 0 1 2.688-.473Z" fill="#fff"/><path d="M33.504 3.24c1.812 0 3.426.354 4.844 1.063a20.1 20.1 0 0 0 .037.02c-.9.842-1.462 2.04-1.462 3.37 0 2.549 2.066 4.615 4.615 4.615.468 0 .919-.07 1.344-.2-.077 1.412-.475 2.689-1.196 3.833-.788 1.26-1.9 2.255-3.338 2.983-1.418.71-3.032 1.064-4.844 1.064-1.792 0-3.407-.354-4.845-1.064-1.417-.728-2.53-1.723-3.338-2.983-.807-1.28-1.211-2.727-1.211-4.342 0-1.614.404-3.052 1.211-4.312.808-1.28 1.92-2.275 3.338-2.984 1.438-.709 3.053-1.063 4.845-1.063Zm0 5.2c-.768 0-1.398.275-1.891.827-.492.551-.738 1.329-.738 2.333 0 1.004.246 1.792.738 2.363.493.551 1.123.827 1.89.827.769 0 1.4-.276 1.892-.827.491-.571.738-1.36.738-2.363 0-1.004-.247-1.782-.738-2.333-.493-.551-1.123-.827-1.891-.827Z" fill="#FF7300"/><path d="M104.778 3.24c1.812 0 3.426.354 4.844 1.063l.037.02c-.9.842-1.462 2.04-1.462 3.37 0 1.274.516 2.427 1.351 3.263-.078.336-.12.685-.12 1.045 0 2.063 1.354 3.81 3.221 4.4-.761 1.045-1.77 1.886-3.028 2.524-1.418.71-3.032 1.064-4.844 1.064-1.792 0-3.407-.355-4.845-1.064-1.417-.728-2.53-1.723-3.337-2.983-.808-1.28-1.211-2.727-1.211-4.342 0-1.614.404-3.052 1.21-4.312.808-1.28 1.921-2.275 3.338-2.984 1.438-.709 3.053-1.063 4.845-1.063Zm0 5.2c-.768 0-1.398.275-1.89.827-.493.551-.739 1.329-.739 2.333 0 1.004.246 1.792.739 2.363.492.551 1.122.827 1.89.827.768 0 1.399-.276 1.891-.827.492-.571.738-1.36.738-2.363 0-1.004-.246-1.782-.738-2.333-.492-.551-1.123-.827-1.891-.827Z" fill="#FF7300"/><ellipse cx="182.462" cy="19.692" rx=".923" ry=".615" fill="#FF7300"/><ellipse cx="180.923" cy="20" rx=".615" ry=".308" fill="#FF7300"/><path d="M175.62 3.241a7.685 7.685 0 0 0-1.576 4.451c0 .393.033.779.094 1.154a2.57 2.57 0 0 0-.481.42c-.493.55-.738 1.328-.738 2.333 0 1.004.246 1.791.738 2.362.492.551 1.122.827 1.89.827.769 0 1.399-.276 1.891-.827a2.58 2.58 0 0 0 .121-.154 5.538 5.538 0 0 0 3.561.961c.571.76 1.371 1.338 2.299 1.632-.761 1.044-1.77 1.886-3.028 2.523-1.418.709-3.032 1.064-4.844 1.064-1.792 0-3.407-.355-4.844-1.064-1.418-.729-2.531-1.723-3.338-2.984-.808-1.28-1.211-2.727-1.211-4.341 0-1.615.403-3.052 1.21-4.313.808-1.28 1.921-2.274 3.338-2.984 1.438-.709 3.053-1.063 4.845-1.063l.073.003Z" fill="#FF7300"/></svg></a>
-    <div class="top-links"><a href="/restaurants">For restaurants</a><a href="/privacy">Privacy</a></div>
-  </div>
+  <nav class="nav">
+    <a href="/" class="logo" aria-label="nomnomnom home"><svg width="180" height="17" viewBox="0 0 218 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M206.834 3.24c1.95 0 3.505.6 4.667 1.8 1.182 1.202 1.772 3.014 1.772 5.436v9.216h-6.675v-8.064c0-1.851-.601-2.777-1.802-2.777-.63 0-1.142.237-1.536.71-.374.472-.561 1.22-.561 2.245v7.886h-6.676v-8.064c0-1.851-.6-2.777-1.802-2.777-.63 0-1.142.237-1.536.71-.374.472-.561 1.22-.561 2.245v7.886h-6.676V3.535l6.351.615v.891c1.201-1.201 2.727-1.802 4.578-1.802 1.083 0 2.058.207 2.925.62.866.394 1.575 1.005 2.126 1.832.65-.788 1.438-1.388 2.363-1.802.926-.433 1.94-.65 3.043-.65Z" fill="#fff"/><path d="M156.855 3.24c1.989 0 3.584.6 4.786 1.8 1.22 1.202 1.831 3.014 1.831 5.436v9.216h-6.676v-8.064c0-1.851-.659-2.777-1.979-2.777-.748 0-1.359.266-1.831.8-.453.511-.68 1.329-.68 2.451v7.59h-6.675V3.535l6.35.615v.98c.63-.63 1.359-1.103 2.186-1.418a6.888 6.888 0 0 1 2.688-.473Z" fill="#fff"/><path d="M136.295 3.24c1.95 0 3.506.6 4.668 1.8 1.181 1.202 1.772 3.014 1.772 5.436v9.216h-6.676v-8.064c0-1.851-.6-2.777-1.802-2.777-.63 0-1.142.237-1.536.71-.374.472-.561 1.22-.561 2.245v7.886h-6.676v-8.064c0-1.851-.6-2.777-1.801-2.777-.631 0-1.143.237-1.536.71-.375.472-.562 1.22-.562 2.245v7.886h-6.676V3.535l6.35.615v.891c1.202-1.201 2.728-1.802 4.579-1.802 1.083 0 2.058.207 2.924.62.867.394 1.576 1.005 2.127 1.832.65-.788 1.438-1.388 2.363-1.802.926-.433 1.94-.65 3.043-.65Z" fill="#fff"/><path d="M86.932 3.24c1.99 0 3.585.6 4.786 1.8 1.22 1.202 1.831 3.014 1.831 5.436v9.216h-6.676v-8.064c0-1.851-.66-2.777-1.979-2.777-.749 0-1.359.266-1.831.8-.454.511-.68 1.329-.68 2.451v7.59h-6.676V3.535l6.351.615v.98c.63-.63 1.358-1.103 2.186-1.418a6.888 6.888 0 0 1 2.688-.473Z" fill="#fff"/><path d="M66.372 3.24c1.95 0 3.506.6 4.668 1.8 1.181 1.202 1.772 3.014 1.772 5.436v9.216h-6.676v-8.064c0-1.851-.6-2.777-1.802-2.777-.63 0-1.142.237-1.536.71-.374.472-.561 1.22-.561 2.245v7.886h-6.676v-8.064c0-1.851-.6-2.777-1.801-2.777-.631 0-1.143.237-1.536.71-.375.472-.562 1.22-.562 2.245v7.886H44.987V3.535l6.35.615v.891c1.202-1.201 2.728-1.802 4.579-1.802 1.083 0 2.058.207 2.924.62.867.394 1.576 1.005 2.127 1.832.65-.788 1.438-1.388 2.363-1.802.926-.433 1.94-.65 3.043-.65Z" fill="#fff"/><path d="M15.163 3.24c1.989 0 3.584.6 4.785 1.8 1.221 1.202 1.832 3.014 1.832 5.436v9.216H15.104v-8.064c0-1.851-.66-2.777-1.98-2.777-.748 0-1.358.266-1.831.8-.453.511-.68 1.329-.68 2.451v7.59H3.939V3.535l6.35.615v.98c.63-.63 1.359-1.103 2.186-1.418a6.888 6.888 0 0 1 2.688-.473Z" fill="#fff"/><path d="M33.504 3.24c1.812 0 3.426.354 4.844 1.063a20.1 20.1 0 0 0 .037.02c-.9.842-1.462 2.04-1.462 3.37 0 2.549 2.066 4.615 4.615 4.615.468 0 .919-.07 1.344-.2-.077 1.412-.475 2.689-1.196 3.833-.788 1.26-1.9 2.255-3.338 2.983-1.418.71-3.032 1.064-4.844 1.064-1.792 0-3.407-.354-4.845-1.064-1.417-.728-2.53-1.723-3.338-2.983-.807-1.28-1.211-2.727-1.211-4.342 0-1.614.404-3.052 1.211-4.312.808-1.28 1.92-2.275 3.338-2.984 1.438-.709 3.053-1.063 4.845-1.063Zm0 5.2c-.768 0-1.398.275-1.891.827-.492.551-.738 1.329-.738 2.333 0 1.004.246 1.792.738 2.363.493.551 1.123.827 1.89.827.769 0 1.4-.276 1.892-.827.491-.571.738-1.36.738-2.363 0-1.004-.247-1.782-.738-2.333-.493-.551-1.123-.827-1.891-.827Z" fill="#FF7300"/><path d="M104.778 3.24c1.812 0 3.426.354 4.844 1.063l.037.02c-.9.842-1.462 2.04-1.462 3.37 0 1.274.516 2.427 1.351 3.263-.078.336-.12.685-.12 1.045 0 2.063 1.354 3.81 3.221 4.4-.761 1.045-1.77 1.886-3.028 2.524-1.418.71-3.032 1.064-4.844 1.064-1.792 0-3.407-.355-4.845-1.064-1.417-.728-2.53-1.723-3.337-2.983-.808-1.28-1.211-2.727-1.211-4.342 0-1.614.404-3.052 1.21-4.312.808-1.28 1.921-2.275 3.338-2.984 1.438-.709 3.053-1.063 4.845-1.063Zm0 5.2c-.768 0-1.398.275-1.89.827-.493.551-.739 1.329-.739 2.333 0 1.004.246 1.792.739 2.363.492.551 1.122.827 1.89.827.768 0 1.399-.276 1.891-.827.492-.571.738-1.36.738-2.363 0-1.004-.246-1.782-.738-2.333-.492-.551-1.123-.827-1.891-.827Z" fill="#FF7300"/><ellipse cx="182.462" cy="19.692" rx=".923" ry=".615" fill="#FF7300"/><ellipse cx="180.923" cy="20" rx=".615" ry=".308" fill="#FF7300"/><path d="M175.62 3.241a7.685 7.685 0 0 0-1.576 4.451c0 .393.033.779.094 1.154a2.57 2.57 0 0 0-.481.42c-.493.55-.738 1.328-.738 2.333 0 1.004.246 1.791.738 2.362.492.551 1.122.827 1.89.827.769 0 1.399-.276 1.891-.827a2.58 2.58 0 0 0 .121-.154 5.538 5.538 0 0 0 3.561.961c.571.76 1.371 1.338 2.299 1.632-.761 1.044-1.77 1.886-3.028 2.523-1.418.709-3.032 1.064-4.844 1.064-1.792 0-3.407-.355-4.844-1.064-1.418-.729-2.531-1.723-3.338-2.984-.808-1.28-1.211-2.727-1.211-4.341 0-1.615.403-3.052 1.21-4.313.808-1.28 1.921-2.274 3.338-2.984 1.438-.709 3.053-1.063 4.845-1.063l.073.003Z" fill="#FF7300"/></svg></a>
+    <p class="ask">Have a question? <a href="tel:+19092952259">Call us at (909) 295-2259</a></p>
+  </nav>
 
   <div id="result" class="result" role="status" aria-live="polite"><h2 id="result-title"></h2><p id="result-text"></p></div>
 
-  <h1>Connect your Square</h1>
-  <p class="lead">Get nomnomnom pickup and delivery orders straight into your Square, already paid. One low rate, card fees included. No tablet, no menu re-typing, no monthly fee.</p>
-
-  <div class="steps">
-    <div class="step"><b>1. Read and agree</b><span>Our partner terms are below. They're short.</span></div>
-    <div class="step"><b>2. Sign in to Square</b><span>Approve nomnomnom in Square. We never see your password.</span></div>
-    <div class="step"><b>3. You're connected</b><span>We set up your listing from your Square menu and call you before it goes live.</span></div>
-  </div>
-
-  <section>
-    <h2>Rates (card fees included)</h2>
-    <table class="rates">
-      <thead><tr><th>Order type</th><th>Founding rate, through June 30, 2028</th><th>From July 1, 2028</th></tr></thead>
-      <tbody>
-        <tr><td>Pickup</td><td>5%</td><td>5%</td></tr>
-        <tr><td>Your own driver</td><td>10%</td><td>14%</td></tr>
-        <tr><td>Our courier</td><td>20%</td><td>24%</td></tr>
-      </tbody>
-    </table>
-    <p class="fine">Founding rate for restaurants that join by December 31, 2027. Square's card fee comes out of the rate, not on top of it.</p>
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Connect<br>your Square.</h1>
+      <p>Get nomnomnom pickup and delivery orders straight to your Square, already paid. One low rate, card fees included. No tablet, no menu re-typing, no monthly fee.</p>
+    </div>
+    <div class="hero-img" aria-hidden="true">
+      <div class="pair">
+        <span class="badge"><img src="/square-logo.png" alt="" width="64" height="64"></span>
+        <span class="dot"></span><span class="dot"></span>
+        <span class="badge"><img class="stack" src="https://cdn.prod.website-files.com/6a2d60cca0b60ce8f14131d2/6a32ed24755daa417f73a045_footer-logo.svg" alt="" width="47" height="41"></span>
+      </div>
+      <img class="sidekick" src="/mascot-sidekick.webp" alt="" width="498" height="479" fetchpriority="high">
+    </div>
   </section>
 
-  <section>
-    <h2>Partner terms</h2>
-    <p class="fine" style="margin-bottom:10px">Version <span id="tv"></span></p>
+  <section class="cards">
+    <div class="card"><p class="eyebrow">01</p><h3>Best rates in the food delivery app industry</h3><p>We guarantee to beat average DoorDash and Uber Eats rates.* Partner terms are below.</p></div>
+    <div class="card"><p class="eyebrow">02</p><h3>$0 to get started, and $0 to be on our app</h3><p>We set up your listing from your Square menu and contact you before it goes live.</p></div>
+    <div class="card"><p class="eyebrow">03</p><h3>Simply sign in to Square to enroll</h3><p>Approve nomnomnom in Square with the <a href="#f">link at the end</a>. Takes less than a minute.</p></div>
+  </section>
+  <p class="note cards-note">*Average delivery commission of DoorDash&rsquo;s 15%, 25% and 30% plans (23.3%) and Uber Eats&rsquo; 20%, 25% and 30% plans (25%), against our 20% courier rate.</p>
+
+  <section class="rates-wrap">
+    <div class="rates-head"><p class="eyebrow">ONE LOW RATE. NO SURPRISES.</p><h2 class="h2">Rates (card fees included)</h2></div>
+    <div class="rate-table" role="table" aria-label="nomnomnom rates">
+      <div class="rate-col" role="rowgroup">
+        <div class="th" role="columnheader"><b>ORDER TYPE</b></div>
+        <div role="rowheader"><span class="label">Pickup</span></div>
+        <div role="rowheader"><span class="label">Your own driver</span></div>
+        <div role="rowheader"><span class="label">Our courier</span></div>
+      </div>
+      <div class="rate-col hl" role="rowgroup">
+        <div class="th" role="columnheader"><b>EARLY BIRD RATE</b><span>Our founding partner rate</span></div>
+        <div role="cell"><span class="pct">5%</span></div>
+        <div role="cell"><span class="pct">10%</span></div>
+        <div role="cell"><span class="pct">20%</span></div>
+      </div>
+      <div class="rate-col" role="rowgroup">
+        <div class="th" role="columnheader"><b>STANDARD RATE</b><span>After the founding period</span></div>
+        <div role="cell"><span class="pct">5%</span></div>
+        <div role="cell"><span class="pct">14%</span></div>
+        <div role="cell"><span class="pct">24%</span></div>
+      </div>
+    </div>
+    <div class="rates-notes">
+      <p class="note">The early bird rate is for restaurants that join by December 31, 2027, and runs through June 30, 2028. Standard rates start July 1, 2028.</p>
+      <p class="note">Square&rsquo;s card fee comes out of the rate, not on top of it, so you never have to worry about paying more.</p>
+    </div>
+  </section>
+
+  <section class="terms-wrap">
+    <div class="terms-title"><h2 class="h2">Partner terms</h2><p class="note">Version <span id="tv"></span></p></div>
     <div class="terms" id="terms" tabindex="0" aria-label="Partner terms">
       <p>These terms are between <strong>nomnomnom</strong> ("nomnomnom", "we", "us") and the business that connects its Square account ("you", "the restaurant").</p>
       <h3>1. What you're agreeing to</h3>
@@ -186,17 +269,27 @@ strong{color:var(--white)}
   </section>
 
   <form class="form" id="f" novalidate>
-    <label>Restaurant name<input type="text" id="biz" autocomplete="organization" maxlength="120"></label>
-    <label>Your name<input type="text" id="nm" autocomplete="name" maxlength="120"></label>
-    <label>Phone<input type="tel" id="ph" autocomplete="tel" maxlength="40"></label>
-    <label>Email (optional)<input type="email" id="em" autocomplete="email" maxlength="200"></label>
-    <label class="agree"><input type="checkbox" id="ag"><span>I've read and agree to the nomnomnom Partner Terms above, including being listed on nomnomnom and nomnomnom arranging delivery of my food.</span></label>
+    <h2 class="h2">Let&rsquo;s get you connected</h2>
+    <div class="fields">
+      <label class="field">Restaurant name<input type="text" id="biz" autocomplete="organization" maxlength="120" placeholder="Restaurant name"></label>
+      <label class="field">Your name<input type="text" id="nm" autocomplete="name" maxlength="120" placeholder="Full name"></label>
+      <label class="field">Phone<input type="tel" id="ph" autocomplete="tel" maxlength="40" placeholder="Phone number"></label>
+      <label class="field">Email (optional)<input type="email" id="em" autocomplete="email" maxlength="200" placeholder="Email address"></label>
+    </div>
+    <label class="agree"><input type="checkbox" id="ag"><span>I&rsquo;ve read and agree to the nomnomnom Partner Terms above, including being listed on nomnomnom and nomnomnom arranging delivery of my food.</span></label>
     <div class="err" id="err" role="alert"></div>
+    <p class="next">You&rsquo;ll sign into Square on the next screen and approve nomnomnom there. You can disconnect anytime in your Square Dashboard to stop receiving orders.</p>
     <button class="btn" id="go" type="submit">Connect with Square</button>
-    <p class="fine">You'll sign in to Square and approve nomnomnom there. You can disconnect anytime in your Square Dashboard.</p>
   </form>
 
-  <div class="foot"><span>Questions? <a href="mailto:support@getnomnomnom.com">support@getnomnomnom.com</a></span><span><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span></div>
+  <footer class="ft">
+    <img src="https://cdn.prod.website-files.com/6a2d60cca0b60ce8f14131d2/6a32ed24755daa417f73a045_footer-logo.svg" alt="nomnomnom" width="78" height="68">
+    <div class="ft-r">
+      <span class="cp">All rights reserved&copy; &bull; nomnomnom</span>
+      <span>Made with &#x1F9E1; in Irvine, California</span>
+      <span class="lg"><a href="/privacy">Privacy policy</a> &bull; <a href="/terms">Terms of service</a></span>
+    </div>
+  </footer>
 </div>
 <script>
 const TERMS_VERSION='2026-11-27';
