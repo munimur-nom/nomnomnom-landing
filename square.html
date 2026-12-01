@@ -112,8 +112,7 @@ img{display:block;max-width:100%;height:auto}
 .calc-note{font-size:14px;line-height:20px;color:var(--gray);margin-top:12px}
 .calc-fine{font-size:12px;line-height:16px;color:var(--body1);margin-top:16px}
 .terms-wrap{display:flex;flex-direction:column;gap:16px}
-.iab{background:#2a2418;border:1px solid #6b5420;border-radius:12px;padding:10px 12px;font-size:14px;line-height:20px;color:var(--gray)}
-.iab[hidden],.adnote[hidden]{display:none}
+.adnote[hidden]{display:none}
 .launch{font-size:14px;line-height:20px;color:var(--white);font-weight:500;text-align:center}
 .pos{background:var(--card);border-radius:16px;padding:0}
 .pos summary{cursor:pointer;list-style:none;padding:20px 16px;font-weight:600;font-size:16px;line-height:24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -351,8 +350,7 @@ img{display:block;max-width:100%;height:auto}
     </div>
     <label class="agree"><input type="checkbox" id="ag"><span>I&rsquo;ve read and agree to the nomnomnom Partner Terms above, including being listed on nomnomnom and nomnomnom arranging delivery of my food.</span></label>
     <div class="err" id="err" role="alert"></div>
-    <p class="iab" id="iab" hidden>Signing in to Square works best in Safari or Chrome: tap &middot;&middot;&middot; and choose Open in browser.</p>
-    <p class="launch">Launching in Chicago in early 2027. We&rsquo;ll call you before your listing goes live.</p>
+    <p class="launch">Launch in Chicago in early January 2027. We&rsquo;ll call you before your listing goes live.</p>
     <p class="next">You&rsquo;ll sign into Square on the next screen and approve nomnomnom there. You can disconnect anytime in your Square Dashboard to stop receiving orders.</p>
     <button class="btn" id="go" type="submit">Connect with Square</button>
   </form>
@@ -460,8 +458,6 @@ const ads=(function(){
 })();
 if(st==='connected'&&!ss('nnn_sq_done')){ss('nnn_sq_done','1');ads.track('done');}
 
-// Instagram, Facebook and TikTok open links in their own browser; Square sign-in works better in Safari or Chrome.
-if(/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Bytedance/i.test(navigator.userAgent))document.getElementById('iab').hidden=false;
 
 // Not on Square? (Toast, Clover, other)
 (function(){
