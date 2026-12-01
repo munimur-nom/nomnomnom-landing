@@ -101,6 +101,7 @@ img{display:block;max-width:100%;height:auto}
 .terms h3:first-of-type{margin-top:4px}
 .terms ul,.terms ol{margin:0 0 16px 20px}
 .terms li{margin-bottom:8px}
+.terms li ul{margin:8px 0 8px 20px}
 .terms strong{color:var(--white)}
 .terms .rates{width:100%;border-collapse:collapse;margin:4px 0 16px}
 .terms .rates th,.terms .rates td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
@@ -243,14 +244,15 @@ img{display:block;max-width:100%;height:auto}
       <h3>4. Orders</h3>
       <ul>
       <li>nomnomnom orders arrive in your Square order manager, already paid, labelled "nomnomnom".</li>
-      <li>Pickup orders show the customer's name. Delivery orders by our courier show as a pickup for the courier, labelled "Courier pickup: Uber for {customer first name}". Hand the bag to the courier who gives that name.</li>
-      <li>Please mark orders <strong>In progress</strong> when you start them and <strong>Ready</strong> when they're ready, so the customer and courier know.</li>
+      <li><strong>Pickup orders</strong> show the customer's name. Please mark them <strong>In progress</strong> when you start and <strong>Ready</strong> when they're ready, so the customer knows.</li>
+      <li><strong>Delivery orders by our courier</strong> arrive as a <strong>Shipment</strong> order with the customer's address and a note that a nomnomnom courier (Uber) will collect it. Mark it <strong>In progress</strong> when you start: that's when we send the courier, timed to your usual prep time. Hand the bag to the courier, who will give the order number. We mark it <strong>Shipped</strong> when the courier picks it up (you can too).</li>
+      <li>When you connect, you can send yourself a <strong>test ticket</strong> (marked TEST, $0, nothing to make) to check that nomnomnom orders show up and print in your kitchen.</li>
       <li>If you can't make an order, cancel it in Square or call us; the customer is refunded in full.</li>
       </ul>
       <h3>5. Payments: you're the seller</h3>
       <ul>
       <li>Customers pay for food <strong>into your Square account</strong>. You are the merchant of record, and Square pays you on your usual Square schedule.</li>
-      <li><strong>Delivery fees and tips for our couriers</strong> are charged by nomnomnom separately and go to the delivery company and courier. They're not your sales.</li>
+      <li><strong>Delivery fees and courier tips</strong> are part of the customer's same Square payment, shown as separate lines ("Delivery (nomnomnom courier)" and "Courier tip"). They aren't your earnings: Square deducts them together with our fee and sends them to us, and we pay the delivery company and the courier. They will still appear in your Square sales reports and may appear in your card-sales totals (Form 1099-K).</li>
       <li>Sales tax on food is calculated by your Square tax settings. You remain responsible for your sales tax.</li>
       </ul>
       <h3>6. Our fee (card fees included)</h3>
@@ -265,8 +267,13 @@ img{display:block;max-width:100%;height:auto}
       <h3>7. Refunds</h3>
       <ul>
       <li>If a customer has a problem with food you made (wrong, missing or bad items), you may refund them in Square. Square automatically returns the matching part of our fee.</li>
-      <li><strong>Courier orders:</strong> if you refund an order after our courier has picked it up or been paid, you owe nomnomnom the delivery cost we paid (up to the delivery fee charged), unless the problem was ours or the courier's. We'll show these in your nomnomnom account and settle them monthly.</li>
-      <li>Problems caused by the courier (late, damaged in transit, not delivered) are ours to handle; we refund the customer and don't charge you.</li>
+      <li><strong>Refunds you make in Square:</strong> when you refund a nomnomnom order from your own Square, Square automatically returns to the customer all of the payment, including the delivery fee, the courier tip and our fee, even though we have already paid the delivery company and the courier. You agree to repay us:
+        <ul>
+        <li>the <strong>delivery fee and courier tip</strong> on that order, whenever the courier has already been sent; and</li>
+        <li><strong>our fee</strong> on that order, when the refund was your fault or your choice (for example wrong or missing items, a quality problem, or a goodwill refund), rather than our or the courier's.</li>
+        </ul>
+        We detect these refunds automatically and record them against the order. We may invoice you for the amount, or charge it to a payment method you've given us.</li>
+      <li>Problems caused by the courier or by us (late, damaged in transit, not delivered) are ours to handle. Please contact us instead of refunding in Square: we refund the customer and don't charge you.</li>
       </ul>
       <h3>8. Your brand and photos</h3>
       <p>You let nomnomnom show your name, logo and menu photos from Square to promote and sell your food on nomnomnom. You confirm you have the right to share them.</p>
@@ -277,7 +284,6 @@ img{display:block;max-width:100%;height:auto}
       <li>If Square stops allowing our connection, we may stop offering delivery or ordering until it's restored.</li>
       </ul>
       <h3>10. Other</h3>
-      <p>-</p>
       <ul>
       <li>Questions: support@getnomnomnom.com.</li>
       </ul>
@@ -308,7 +314,7 @@ img{display:block;max-width:100%;height:auto}
   </footer>
 </div>
 <script>
-const TERMS_VERSION='2026-11-27';
+const TERMS_VERSION='2026-12-01';
 const API_URL=location.hostname==='localhost'?'http://localhost:3000/api/v1':'https://api-production-0f8d.up.railway.app/api/v1';
 document.getElementById('tv').textContent=TERMS_VERSION;
 const q=new URLSearchParams(location.search),st=q.get('status');
