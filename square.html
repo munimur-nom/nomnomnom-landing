@@ -43,6 +43,7 @@ img{display:block;max-width:100%;height:auto}
 .nav .logo svg{width:180px;height:auto;display:block}
 .nav .ask{margin-left:auto;font-size:14px;line-height:20px;color:var(--gray);text-align:right}
 .nav .ask a{color:var(--white);font-weight:500;white-space:nowrap}
+@media(max-width:420px){.nav{gap:12px}.nav .logo svg{width:140px}}
 
 /* result banner after Square sends the owner back */
 .result{border-radius:16px;padding:24px;display:none}
@@ -111,6 +112,21 @@ img{display:block;max-width:100%;height:auto}
 .calc-note{font-size:14px;line-height:20px;color:var(--gray);margin-top:12px}
 .calc-fine{font-size:12px;line-height:16px;color:var(--body1);margin-top:16px}
 .terms-wrap{display:flex;flex-direction:column;gap:16px}
+.iab{background:#2a2418;border:1px solid #6b5420;border-radius:12px;padding:10px 12px;font-size:14px;line-height:20px;color:var(--gray)}
+.iab[hidden],.adnote[hidden]{display:none}
+.launch{font-size:14px;line-height:20px;color:var(--white);font-weight:500;text-align:center}
+.pos{background:var(--card);border-radius:16px;padding:0}
+.pos summary{cursor:pointer;list-style:none;padding:20px 16px;font-weight:600;font-size:16px;line-height:24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pos summary::-webkit-details-marker{display:none}
+.pos summary::after{content:'+';font-size:22px;color:var(--gray)}
+.pos[open] summary::after{content:'\2212'}
+.pos summary:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:16px}
+.pos-body{padding:0 16px 24px;display:flex;flex-direction:column;gap:20px}
+.pos-body>p{font-size:14px;line-height:20px;color:var(--gray)}
+.field select{font:inherit;font-size:16px;line-height:24px;color:var(--white);background:var(--line) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23CACACA' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center;border:1px solid transparent;border-radius:12px;padding:12px 40px 12px 16px;width:100%;-webkit-appearance:none;appearance:none}
+.field select:focus{outline:none;border-color:var(--accent)}
+.pos-ok{color:var(--green);font-size:16px;line-height:24px;font-weight:500}
+.adnote{font-size:12px;line-height:16px;color:var(--body1);margin-top:-16px}
 .terms-title{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
 .terms-title .note{text-align:right}
 .terms{background:var(--card);border-radius:16px;padding:24px;max-height:420px;overflow:auto;font-size:14px;line-height:20px;color:var(--gray)}
@@ -203,7 +219,7 @@ img{display:block;max-width:100%;height:auto}
   </section>
 
   <section class="cards">
-    <div class="card"><p class="eyebrow">01</p><h3>Best rates in the food delivery app industry</h3><p>We guarantee to beat average DoorDash and Uber Eats rates.* Partner terms are below.</p></div>
+    <div class="card"><p class="eyebrow">01</p><h3>Lower than the average DoorDash and Uber Eats rate</h3><p>We guarantee to beat average DoorDash and Uber Eats rates.* Partner terms are below.</p></div>
     <div class="card"><p class="eyebrow">02</p><h3>$0 to get started, and $0 to be on our app</h3><p>We set up your listing from your Square menu and contact you before it goes live.</p></div>
     <div class="card"><p class="eyebrow">03</p><h3>Simply sign in to Square to enroll</h3><p>Approve nomnomnom in Square with the <a href="#f">link at the end</a>. Takes less than a minute.</p></div>
   </section>
@@ -335,9 +351,32 @@ img{display:block;max-width:100%;height:auto}
     </div>
     <label class="agree"><input type="checkbox" id="ag"><span>I&rsquo;ve read and agree to the nomnomnom Partner Terms above, including being listed on nomnomnom and nomnomnom arranging delivery of my food.</span></label>
     <div class="err" id="err" role="alert"></div>
+    <p class="iab" id="iab" hidden>Signing in to Square works best in Safari or Chrome: tap &middot;&middot;&middot; and choose Open in browser.</p>
+    <p class="launch">Launching in Chicago in early 2027. We&rsquo;ll call you before your listing goes live.</p>
     <p class="next">You&rsquo;ll sign into Square on the next screen and approve nomnomnom there. You can disconnect anytime in your Square Dashboard to stop receiving orders.</p>
     <button class="btn" id="go" type="submit">Connect with Square</button>
   </form>
+
+  <details class="pos" id="pos">
+    <summary>Not on Square? (Toast, Clover, other)</summary>
+    <form class="pos-body" id="pf" novalidate>
+      <p>We only connect to Square for now. Leave your details and we&rsquo;ll reach out when we support your system.</p>
+      <div class="fields">
+        <label class="field">Your name<input type="text" id="p-nm" autocomplete="name" maxlength="120" placeholder="Full name"></label>
+        <label class="field">Restaurant name<input type="text" id="p-biz" autocomplete="organization" maxlength="120" placeholder="Restaurant name"></label>
+        <label class="field">City<input type="text" id="p-city" autocomplete="address-level2" maxlength="80" placeholder="City"></label>
+        <label class="field">Point of sale<select id="p-pos"><option value="toast">Toast</option><option value="clover">Clover</option><option value="other">Other</option><option value="none">I don&rsquo;t use one</option></select></label>
+        <label class="field" id="p-other-f" hidden>Which system?<input type="text" id="p-other" maxlength="80" placeholder="System name"></label>
+        <label class="field">Phone<input type="tel" id="p-ph" autocomplete="tel" maxlength="40" placeholder="Phone number"></label>
+        <label class="field">Email<input type="email" id="p-em" autocomplete="email" maxlength="200" placeholder="Email address"></label>
+      </div>
+      <div class="err" id="p-err" role="alert"></div>
+      <button class="btn" id="p-go" type="submit">Keep me posted</button>
+    </form>
+    <p class="pos-body pos-ok" id="p-ok" hidden role="status">Thanks! We&rsquo;ll reach out when we support your system.</p>
+  </details>
+
+  <p class="adnote note" id="adnote" hidden>We use cookies and ad pixels from Meta, TikTok and Google to measure our ads. See our <a href="/privacy#cookies">Privacy Policy</a>.</p>
 
   <footer class="ft">
     <img src="https://cdn.prod.website-files.com/6a2d60cca0b60ce8f14131d2/6a32ed24755daa417f73a045_footer-logo.svg" alt="nomnomnom" width="78" height="68">
@@ -354,7 +393,9 @@ const API_URL=location.hostname==='localhost'?'http://localhost:3000/api/v1':'ht
 document.getElementById('tv').textContent=TERMS_VERSION;
 const q=new URLSearchParams(location.search),st=q.get('status');
 function show(ok,title,text){const r=document.getElementById('result');r.className='result show '+(ok?'ok':'bad');document.getElementById('result-title').textContent=title;document.getElementById('result-text').textContent=text;r.scrollIntoView();}
-if(st==='connected'){const b=q.get('business');show(true,"You're connected"+(b?', '+b:'')+'!',"Thanks for joining nomnomnom. We'll set up your listing from your Square menu and call you before anything goes live.");document.getElementById('f').style.display='none';}
+const ss=(k,v)=>{try{return v===undefined?sessionStorage.getItem(k):sessionStorage.setItem(k,v)}catch(x){return null}};
+let bizName=q.get('business');if(bizName)ss('nnn_sq_biz',bizName);else if(st==='connected')bizName=ss('nnn_sq_biz');
+if(st==='connected'){const b=bizName;show(true,"You're connected"+(b?', '+b:'')+'!',"Thanks for joining nomnomnom. We'll set up your listing from your Square menu and call you before anything goes live.");document.getElementById('f').style.display='none';}
 else if(st==='declined')show(false,'Not connected','You chose not to approve nomnomnom in Square. You can try again below whenever you like.');
 else if(st==='error'){const r=q.get('reason');show(false,'Something went wrong',r==='expired'?'That link expired. Please try again below.':r==='unavailable'?"Connecting isn't available right now. Please try again later or email us.":'Square didn\u2019t finish connecting. Please try again, or email support@getnomnomnom.com.');}
 // Test ticket (only after connecting). The link token stays out of the URL bar, logs and analytics.
@@ -391,6 +432,58 @@ else if(st==='error'){const r=q.get('reason');show(false,'Something went wrong',
   };
   yes.addEventListener('click',()=>answer(true));no.addEventListener('click',()=>answer(false));
 })();
+// Keep the business name (and, above, the ticket) out of the URL before any ad tag can read it.
+if(q.has('business')){q.delete('business');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q.toString():'')+location.hash);}
+
+// First-touch ad source (utm_*), kept 30 days, sent with the connect and Not-on-Square forms.
+const getUtm=(function(){
+  const K='nnn_utm',keys=['source','medium','campaign','content','term'];let u=null;
+  const fromUrl={};keys.forEach(k=>{const v=(q.get('utm_'+k)||'').trim().slice(0,100);if(v)fromUrl[k]=v});
+  try{const saved=JSON.parse(localStorage.getItem(K)||'null');if(saved&&saved.t>Date.now()-30*864e5)u=saved.u}catch(x){}
+  if(!u&&Object.keys(fromUrl).length){u=fromUrl;try{localStorage.setItem(K,JSON.stringify({u,t:Date.now()}))}catch(x){}}
+  return()=>u||undefined;
+})();
+
+// Ad pixels. Each loads only when its ID is set, never with Global Privacy Control on, and only after the URL cleanup above.
+window.NNN_ADS=window.NNN_ADS||{metaPixelId:'',tiktokPixelId:'',googleTagId:'',googleAdsConversion:''};
+const ads=(function(){
+  const c=window.NNN_ADS,on={};
+  if(navigator.globalPrivacyControl===true)return{track(){}};
+  if(c.metaPixelId){on.meta=1;!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',c.metaPixelId);fbq('track','PageView');}
+  if(c.tiktokPixelId){on.tt=1;!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=d.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=d.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};ttq.load(c.tiktokPixelId);ttq.page()}(window,document,'ttq');}
+  const gIds=[c.googleTagId,c.googleAdsConversion&&c.googleAdsConversion.split('/')[0]].filter(Boolean);
+  if(gIds.length){on.g=1;const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(gIds[0]);document.head.appendChild(s);
+    window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gIds.forEach(id=>gtag('config',id));}
+  if(on.meta||on.tt||on.g)document.getElementById('adnote').hidden=false;
+  const E={connect:['trackCustom','StartSquareConnect','ClickButton','begin_square_connect'],done:['track','CompleteRegistration','CompleteRegistration','sign_up'],lead:['track','Lead','SubmitForm','generate_lead']};
+  return{track(k){const e=E[k];try{if(on.meta)fbq(e[0],e[1]);if(on.tt)ttq.track(e[2]);if(on.g){gtag('event',e[3]);if(k==='done'&&c.googleAdsConversion)gtag('event','conversion',{send_to:c.googleAdsConversion})}}catch(x){}}};
+})();
+if(st==='connected'&&!ss('nnn_sq_done')){ss('nnn_sq_done','1');ads.track('done');}
+
+// Instagram, Facebook and TikTok open links in their own browser; Square sign-in works better in Safari or Chrome.
+if(/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Bytedance/i.test(navigator.userAgent))document.getElementById('iab').hidden=false;
+
+// Not on Square? (Toast, Clover, other)
+(function(){
+  const $=id=>document.getElementById(id),f=$('pf'),err=$('p-err'),btn=$('p-go'),pos=$('p-pos');
+  pos.addEventListener('change',()=>{$('p-other-f').hidden=pos.value!=='other'});
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();err.textContent='';const v=id=>$(id).value.trim();
+    if(!v('p-nm')){err.textContent='Please enter your name.';return}
+    if(!v('p-biz')){err.textContent='Please enter your restaurant name.';return}
+    if(!v('p-city')){err.textContent='Please enter your city.';return}
+    if(!v('p-ph')&&!v('p-em')){err.textContent='Add a phone number or an email so we can reach you.';return}
+    if(v('p-em')&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('p-em'))){err.textContent='Please check the email address.';return}
+    btn.disabled=true;btn.textContent='Saving…';
+    try{const r=await fetch(API_URL+'/square/pos-leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contactName:v('p-nm'),restaurantName:v('p-biz'),city:v('p-city'),phone:v('p-ph')||undefined,email:v('p-em')||undefined,pos:pos.value,posOther:pos.value==='other'?(v('p-other')||undefined):undefined,utm:getUtm()})});
+      const j=await r.json().catch(()=>({}));
+      if(r.ok){f.hidden=true;$('p-ok').hidden=false;ads.track('lead');return}
+      const d=j.error&&j.error.details,first=d&&(d.phone||d.email||Object.values(d)[0]);
+      err.textContent=r.status===429?'Too many tries. Please wait a few minutes and try again.':(first&&first[0])||(j.error&&j.error.message)||'Something went wrong. Please try again.';
+    }catch(x){err.textContent='Network error. Please try again.'}
+    btn.disabled=false;btn.textContent='Keep me posted';
+  });
+})();
 // Savings calculator (same math as /restaurants: our 20% courier rate vs the restaurant's current plan)
 (function(){
   let rate=25;const $=id=>document.getElementById(id),f=v=>'~$'+v.toLocaleString();
@@ -411,8 +504,8 @@ document.getElementById('f').addEventListener('submit',async e=>{
   if(!v('ph')&&!v('em')){err.textContent='Please give us a phone or email so we can reach you.';return}
   if(v('em')&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('em'))){err.textContent='Please check the email address.';return}
   if(!document.getElementById('ag').checked){err.textContent='Please agree to the partner terms to continue.';return}
-  btn.disabled=true;btn.textContent='Opening Square…';
-  try{const r=await fetch(API_URL+'/square/connect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({termsVersion:TERMS_VERSION,agree:true,businessName:v('biz'),contactName:v('nm')||undefined,contactPhone:v('ph')||undefined,contactEmail:v('em')||undefined})});
+  btn.disabled=true;btn.textContent='Opening Square…';ads.track('connect');
+  try{const r=await fetch(API_URL+'/square/connect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({termsVersion:TERMS_VERSION,utm:getUtm(),agree:true,businessName:v('biz'),contactName:v('nm')||undefined,contactPhone:v('ph')||undefined,contactEmail:v('em')||undefined})});
     const j=await r.json().catch(()=>({}));
     if(r.ok&&j.url){location.href=j.url;return}
     err.textContent=r.status===409?'Our terms just changed. Please reload the page and review them.':(j.message||'Something went wrong. Please try again.');
