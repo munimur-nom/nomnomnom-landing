@@ -91,6 +91,25 @@ img{display:block;max-width:100%;height:auto}
 .rates-notes{display:flex;flex-direction:column;gap:6px}
 
 /* terms */
+.calc{background:var(--card);border-radius:16px;padding:24px 16px;text-align:center}
+.calc .h2{margin:8px 0 24px}
+.calc-field{margin-bottom:24px}
+.calc-field label,.calc-field .lbl{display:block;font-weight:600;font-size:16px;line-height:24px;margin-bottom:8px}
+.calc-slider{width:100%;max-width:361px;height:6px;border-radius:999px;-webkit-appearance:none;appearance:none;background:#28282e;outline:none}
+.calc-slider::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--brand);cursor:pointer;margin-top:-11px}
+.calc-slider::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--brand);cursor:pointer;border:none}
+.calc-slider::-webkit-slider-runnable-track{height:6px;border-radius:999px}
+.calc-slider::-moz-range-track{height:6px;border-radius:999px;background:#28282e}
+.calc-slider:focus-visible::-webkit-slider-thumb{outline:2px solid var(--white);outline-offset:2px}
+.calc-pills{display:flex;gap:10px;max-width:361px;margin:0 auto}
+.calc-pill{font:inherit;flex:1;height:40px;display:flex;align-items:center;justify-content:center;background:transparent;border:1.5px solid #28282e;border-radius:10px;font-weight:500;font-size:14px;color:#f5f5f5;cursor:pointer;transition:background .2s,border-color .2s}
+.calc-pill.active{background:var(--white);color:var(--dark);border-color:var(--white)}
+.calc-pill:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.calc-result h3{font-family:Geom,sans-serif;font-weight:700;font-size:18px;line-height:24px}
+.calc .r{color:var(--red)}.calc .g{color:var(--green)}
+.calc-divider{height:1px;background:#28282e;max-width:361px;margin:16px auto}
+.calc-note{font-size:14px;line-height:20px;color:var(--gray);margin-top:12px}
+.calc-fine{font-size:12px;line-height:16px;color:var(--body1);margin-top:16px}
 .terms-wrap{display:flex;flex-direction:column;gap:16px}
 .terms-title{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
 .terms-title .note{text-align:right}
@@ -216,6 +235,16 @@ img{display:block;max-width:100%;height:auto}
       <p class="note">The early bird rate is for restaurants that join by December 31, 2027, and runs through June 30, 2028. Standard rates start July 1, 2028.</p>
       <p class="note">Square&rsquo;s card fee comes out of the rate, not on top of it, so you never have to worry about paying more.</p>
     </div>
+  </section>
+
+  <section class="calc" aria-labelledby="calc-h">
+    <p class="eyebrow">SAVINGS CALCULATOR</p>
+    <h2 class="h2" id="calc-h">Plug in your numbers. Try not to get angry.</h2>
+    <div class="calc-field"><label for="aov">Average order value: $<span id="aov-val">32</span></label><input type="range" class="calc-slider" id="aov" min="10" max="60" value="32"></div>
+    <div class="calc-field"><label for="orders">Daily delivery orders: <span id="orders-val">10</span></label><input type="range" class="calc-slider" id="orders" min="5" max="50" value="10"></div>
+    <div class="calc-field" role="group" aria-labelledby="rate-l"><p class="lbl" id="rate-l">Current commission rate</p><div class="calc-pills"><button type="button" class="calc-pill" data-rate="15">15%</button><button type="button" class="calc-pill" data-rate="20">20%</button><button type="button" class="calc-pill active" data-rate="25" aria-pressed="true">25%</button><button type="button" class="calc-pill" data-rate="30">30%</button></div></div>
+    <div class="calc-result" aria-live="polite"><h3>You are currently paying<br><span class="r" id="current-cost">~$29,200/year in commissions</span>.</h3><div class="calc-divider"></div><h3>On nomnomnom,<br><span class="g" id="nom-cost">you&rsquo;d pay ~$23,360/year with our couriers</span>.</h3><p class="calc-note" id="nom-note">That&rsquo;s ~$5,840/year less than you pay now.</p></div>
+    <p class="calc-fine">This calculator is conservative. It doesn&rsquo;t include the $0 service fee savings your customers get, which means they order more often. But we&rsquo;ll let you discover that part yourself.</p>
   </section>
 
   <section class="terms-wrap">
@@ -355,6 +384,19 @@ else if(st==='error'){const r=q.get('reason');show(false,'Something went wrong',
     yes.disabled=no.disabled=false;
   };
   yes.addEventListener('click',()=>answer(true));no.addEventListener('click',()=>answer(false));
+})();
+// Savings calculator (same math as /restaurants: our 20% courier rate vs the restaurant's current plan)
+(function(){
+  let rate=25;const $=id=>document.getElementById(id),f=v=>'~$'+v.toLocaleString();
+  function upd(){const a=parseInt($('aov').value),o=parseInt($('orders').value);$('aov-val').textContent=a;$('orders-val').textContent=o;
+    const y=a*o*365,c=Math.round(y*rate/100),n=Math.round(y*.2);
+    $('current-cost').textContent=f(c)+'/year in commissions';$('nom-cost').textContent="you'd pay "+f(n)+'/year with our couriers';
+    $('nom-note').textContent=c>n?"That's "+f(c-n)+'/year less than you pay now.':c===n?'Same as you pay now, minus the marked-up menu.':'Our 20% courier rate is higher than your plan.'}
+  ['aov','orders'].forEach(id=>$(id).addEventListener('input',upd));
+  document.querySelectorAll('.calc-pill').forEach(p=>p.addEventListener('click',()=>{rate=parseInt(p.dataset.rate);
+    document.querySelectorAll('.calc-pill').forEach(q=>{const on=q===p;q.classList.toggle('active',on);q.setAttribute('aria-pressed',on)});upd()}));
+  document.querySelectorAll('.calc-pill').forEach(q=>q.setAttribute('aria-pressed',q.classList.contains('active')));
+  upd();
 })();
 document.getElementById('f').addEventListener('submit',async e=>{
   e.preventDefault();const err=document.getElementById('err'),btn=document.getElementById('go');err.textContent='';
