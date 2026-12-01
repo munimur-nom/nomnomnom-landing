@@ -48,6 +48,11 @@ img{display:block;max-width:100%;height:auto}
 .result{border-radius:16px;padding:24px;display:none}
 .result.show{display:block}.result h2{font-family:Geom,sans-serif;font-size:24px;line-height:32px;margin-bottom:8px}.result p{color:var(--gray);line-height:24px}
 .result.ok{background:#1d3324;border:1px solid var(--green)}.result.bad{background:#3a1f1f;border:1px solid var(--red)}
+.tt{background:var(--card);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.tt[hidden]{display:none}.tt h2{font-family:Geom,sans-serif;font-size:24px;line-height:32px}
+.tt p{color:var(--gray);line-height:24px}.tt .msg{color:var(--white)}.tt .msg.bad{color:var(--red)}
+.tt .row{display:flex;gap:12px;flex-wrap:wrap}.tt .row .btn{flex:1 1 160px;width:auto}
+.btn.ghost{background:transparent;color:var(--white);border:1px solid var(--gray)}
 
 /* hero */
 .hero{display:flex;flex-direction:column;gap:24px}
@@ -150,6 +155,17 @@ img{display:block;max-width:100%;height:auto}
   </nav>
 
   <div id="result" class="result" role="status" aria-live="polite"><h2 id="result-title"></h2><p id="result-text"></p></div>
+
+  <section id="tt" class="tt" hidden aria-labelledby="tt-h">
+    <h2 id="tt-h">Send a test ticket</h2>
+    <p id="tt-intro">Check that nomnomnom orders reach your kitchen. Make sure your Square register or iPad near the kitchen is on, then send a test ticket. It's marked TEST, costs $0, and there's nothing to make.</p>
+    <button type="button" class="btn" id="tt-send">Send a test ticket</button>
+    <p id="tt-msg" class="msg" role="status" aria-live="polite"></p>
+    <div class="row" id="tt-ask" hidden>
+      <button type="button" class="btn" id="tt-yes">It printed</button>
+      <button type="button" class="btn ghost" id="tt-no">It didn't print</button>
+    </div>
+  </section>
 
   <section class="hero">
     <div class="hero-copy">
@@ -300,6 +316,40 @@ function show(ok,title,text){const r=document.getElementById('result');r.classNa
 if(st==='connected'){const b=q.get('business');show(true,"You're connected"+(b?', '+b:'')+'!',"Thanks for joining nomnomnom. We'll set up your listing from your Square menu and call you before anything goes live.");document.getElementById('f').style.display='none';}
 else if(st==='declined')show(false,'Not connected','You chose not to approve nomnomnom in Square. You can try again below whenever you like.');
 else if(st==='error'){const r=q.get('reason');show(false,'Something went wrong',r==='expired'?'That link expired. Please try again below.':r==='unavailable'?"Connecting isn't available right now. Please try again later or email us.":'Square didn\u2019t finish connecting. Please try again, or email support@getnomnomnom.com.');}
+// Test ticket (only after connecting). The link token stays out of the URL bar, logs and analytics.
+(function(){
+  const KEY='nnn_sq_ticket';let tk=null;
+  try{tk=q.get('ticket')||sessionStorage.getItem(KEY)}catch(x){tk=q.get('ticket')}
+  if(q.has('ticket')){q.delete('ticket');try{if(tk)sessionStorage.setItem(KEY,tk)}catch(x){}
+    history.replaceState(null,'',location.pathname+(q.toString()?'?'+q.toString():'')+location.hash);}
+  if(st!=='connected'||!tk)return;
+  const $=id=>document.getElementById(id),box=$('tt'),send=$('tt-send'),msg=$('tt-msg'),ask=$('tt-ask'),yes=$('tt-yes'),no=$('tt-no');
+  box.hidden=false;
+  const say=(t,bad)=>{msg.textContent=t;msg.className='msg'+(bad?' bad':'')};
+  const post=async(path,body)=>{const r=await fetch(API_URL+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));return{r,j}};
+  const EXPIRED='This link has expired. Ask nomnomnom to send a new test ticket.';
+  const expire=()=>{say(EXPIRED,true);send.hidden=true;ask.hidden=true;try{sessionStorage.removeItem(KEY)}catch(x){}};
+  send.addEventListener('click',async()=>{
+    send.disabled=true;send.textContent='Sending…';say('');
+    try{const{r,j}=await post('/square/test-ticket',{ticket:tk});
+      if(r.ok){say('Sent to '+(j.locationName||'your Square location')+". Check your Square Orders (it shows as a Shipment named 'TEST - nomnomnom') and your kitchen printer.");send.hidden=true;ask.hidden=false;return}
+      if(r.status===401){expire();return}
+      say((j.error&&j.error.message)||"Couldn't send the test ticket. Please try again or email support@getnomnomnom.com.",true);
+    }catch(x){say("Couldn't send the test ticket. Please try again or email support@getnomnomnom.com.",true)}
+    send.disabled=false;send.textContent='Send a test ticket';
+  });
+  const answer=async printed=>{
+    yes.disabled=no.disabled=true;
+    try{const{r,j}=await post('/square/test-ticket/result',{ticket:tk,printed});
+      if(r.ok){ask.hidden=true;try{sessionStorage.removeItem(KEY)}catch(x){}
+        say(printed?"Great, you're all set.":"No problem: we'll call you to help turn on printing for online orders. If it showed up in Square Orders but didn't print, your kitchen printer just needs to be set to print online/app orders.");return}
+      if(r.status===401){expire();return}
+      say((j.error&&j.error.message)||"Couldn't save your answer. Please try again or email support@getnomnomnom.com.",true);
+    }catch(x){say("Couldn't save your answer. Please try again or email support@getnomnomnom.com.",true)}
+    yes.disabled=no.disabled=false;
+  };
+  yes.addEventListener('click',()=>answer(true));no.addEventListener('click',()=>answer(false));
+})();
 document.getElementById('f').addEventListener('submit',async e=>{
   e.preventDefault();const err=document.getElementById('err'),btn=document.getElementById('go');err.textContent='';
   const v=id=>document.getElementById(id).value.trim();
