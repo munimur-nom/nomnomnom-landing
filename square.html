@@ -485,8 +485,11 @@ if(st==='connected'&&!ss('nnn_sq_done')){ss('nnn_sq_done','1');ads.track('done')
   let rate=25;const $=id=>document.getElementById(id),f=v=>'~$'+v.toLocaleString();
   function upd(){const a=parseInt($('aov').value),o=parseInt($('orders').value);$('aov-val').textContent=a;$('orders-val').textContent=o;
     const y=a*o*365,c=Math.round(y*rate/100),n=Math.round(y*.2);
-    $('current-cost').textContent=f(c)+'/year in commissions';$('nom-cost').textContent="you'd pay "+f(n)+'/year with our couriers';
-    $('nom-note').textContent=c>n?"That's "+f(c-n)+'/year less than you pay now.':c===n?'Same as you pay now, minus the marked-up menu.':'Our 20% courier rate is higher than your plan.'}
+    $('current-cost').textContent=f(c)+'/year in commissions';
+    if(c<n){const d=Math.round(y*.1);$('nom-cost').textContent="you'd pay "+f(d)+'/year with your own drivers';
+      $('nom-note').textContent="That's "+f(c-d)+'/year less than you pay now, at our 10% own-driver rate. With our couriers it\'s 20% ('+f(n)+'/year).';return}
+    $('nom-cost').textContent="you'd pay "+f(n)+'/year with our couriers';
+    $('nom-note').textContent=c>n?"That's "+f(c-n)+'/year less than you pay now.':'Same as you pay now, minus the marked-up menu.'}
   ['aov','orders'].forEach(id=>$(id).addEventListener('input',upd));
   document.querySelectorAll('.calc-pill').forEach(p=>p.addEventListener('click',()=>{rate=parseInt(p.dataset.rate);
     document.querySelectorAll('.calc-pill').forEach(q=>{const on=q===p;q.classList.toggle('active',on);q.setAttribute('aria-pressed',on)});upd()}));
