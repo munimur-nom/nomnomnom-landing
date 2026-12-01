@@ -276,7 +276,7 @@ img{display:block;max-width:100%;height:auto}
       <li><strong>Pickup orders</strong> show the customer's name. Please mark them <strong>In progress</strong> when you start and <strong>Ready</strong> when they're ready, so the customer knows.</li>
       <li><strong>Delivery orders by our courier</strong> arrive as a <strong>Shipment</strong> order with the customer's address and a note that a nomnomnom courier (Uber) will collect it. Mark it <strong>In progress</strong> when you start: that's when we send the courier, timed to your usual prep time. Hand the bag to the courier, who will give the order number. We mark it <strong>Shipped</strong> when the courier picks it up (you can too).</li>
       <li>When you connect, you can send yourself a <strong>test ticket</strong> (marked TEST, $0, nothing to make) to check that nomnomnom orders show up and print in your kitchen.</li>
-      <li>If you can't make an order, cancel it in Square or call us; the customer is refunded in full.</li>
+      <li>If you can't make an order, cancel it in Square or call us; the customer is refunded in full (see section 7 for who covers that refund).</li>
       </ul>
       <h3>5. Payments: you're the seller</h3>
       <ul>
@@ -302,6 +302,11 @@ img{display:block;max-width:100%;height:auto}
         <li><strong>our fee</strong> on that order, when the refund was your fault or your choice (for example wrong or missing items, a quality problem, or a goodwill refund), rather than our or the courier's.</li>
         </ul>
         We detect these refunds automatically and record them against the order. We may invoice you for the amount, or charge it to a payment method you've given us.</li>
+      <li><strong>Refunds we make:</strong> when an order is cancelled and we refund the customer through your Square, the refund comes from that order's payment in your Square account, and who covers it depends on whose fault it was:
+        <ul>
+        <li><strong>You cancelled it</strong> (in Square, or by asking us), or it was otherwise your fault or your choice: we keep our fee, and the delivery fee and courier tip once the courier has been sent. Your share of the payment covers the rest of the refund. If no courier was sent yet, the delivery fee and tip go back to the customer from our share.</li>
+        <li><strong>Our fault, the courier's, or no one's</strong> (for example a courier problem, an order that wasn't started in time, or a customer cancelling before you started): we give our whole fee back towards the refund.</li>
+        </ul></li>
       <li>Problems caused by the courier or by us (late, damaged in transit, not delivered) are ours to handle. Please contact us instead of refunding in Square: we refund the customer and don't charge you.</li>
       </ul>
       <h3>8. Your brand and photos</h3>
@@ -343,7 +348,7 @@ img{display:block;max-width:100%;height:auto}
   </footer>
 </div>
 <script>
-const TERMS_VERSION='2026-12-01';
+const TERMS_VERSION='2026-12-01.2';
 const API_URL=location.hostname==='localhost'?'http://localhost:3000/api/v1':'https://api-production-0f8d.up.railway.app/api/v1';
 document.getElementById('tv').textContent=TERMS_VERSION;
 const q=new URLSearchParams(location.search),st=q.get('status');
