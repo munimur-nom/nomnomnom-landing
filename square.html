@@ -148,8 +148,11 @@ img{display:block;max-width:100%;height:auto}
 .field input{font:inherit;font-size:16px;line-height:24px;color:var(--white);background:var(--line);border:1px solid transparent;border-radius:12px;padding:12px 16px;width:100%}
 .field input::placeholder{color:var(--muted)}
 .field input:focus{outline:none;border-color:var(--accent)}
-.agree{display:flex;align-items:flex-start;gap:8px;border:1px solid var(--line);border-radius:4px;padding:10px;font-size:14px;line-height:20px;cursor:pointer}
-.agree input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin:0;border:2px solid var(--line);border-radius:4px;background:var(--bg);cursor:pointer;display:grid;place-content:center}
+.agree{display:flex;align-items:flex-start;gap:12px;border:1px solid #3a3a3f;border-radius:12px;padding:12px;font-size:14px;line-height:20px;cursor:pointer;transition:border-color .15s}
+.agree:hover{border-color:var(--gray)}
+.agree:has(input:checked){border-color:var(--brand)}
+.agree input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:0;border:2px solid var(--gray);border-radius:6px;background:transparent;cursor:pointer;display:grid;place-content:center;transition:background .15s,border-color .15s}
+.agree:hover input:not(:checked){border-color:var(--white)}
 .agree input:checked{background:var(--brand);border-color:var(--brand)}
 .agree input:checked::after{content:'';width:5px;height:10px;border:solid var(--white);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .agree input:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
@@ -158,7 +161,7 @@ img{display:block;max-width:100%;height:auto}
 .next{font-size:16px;line-height:24px;text-align:center}
 .btn{font:inherit;font-weight:600;font-size:16px;line-height:24px;background:var(--white);color:var(--dark);border:0;border-radius:12px;padding:12px 16px;width:100%;cursor:pointer;transition:transform .15s}
 .btn:hover{transform:translateY(-1px)}
-.btn:disabled{opacity:.5;cursor:default;transform:none}
+.btn:disabled{background:#3a3a3f;color:var(--muted);cursor:not-allowed;transform:none}
 
 /* footer */
 .ft{border-top:1px solid var(--line);margin-top:0;padding:16px 0 calc(16px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:16px}
@@ -352,7 +355,7 @@ img{display:block;max-width:100%;height:auto}
     <div class="err" id="err" role="alert"></div>
     <p class="launch">Launch in Chicago in early January 2027. We&rsquo;ll call you before your listing goes live.</p>
     <p class="next">You&rsquo;ll sign into Square on the next screen and approve nomnomnom there. You can disconnect anytime in your Square Dashboard to stop receiving orders.</p>
-    <button class="btn" id="go" type="submit">Connect with Square</button>
+    <button class="btn" id="go" type="submit" disabled>Connect with Square</button>
   </form>
 
   <details class="pos" id="pos">
@@ -496,6 +499,9 @@ if(st==='connected'&&!ss('nnn_sq_done')){ss('nnn_sq_done','1');ads.track('done')
   document.querySelectorAll('.calc-pill').forEach(q=>q.setAttribute('aria-pressed',q.classList.contains('active')));
   upd();
 })();
+// Connect stays disabled until the partner terms box is ticked (browsers can restore the tick on Back, so sync on show too).
+function syncGo(){document.getElementById('go').disabled=!document.getElementById('ag').checked}
+document.getElementById('ag').addEventListener('change',syncGo);addEventListener('pageshow',()=>{document.getElementById('go').textContent='Connect with Square';syncGo()});syncGo();
 document.getElementById('f').addEventListener('submit',async e=>{
   e.preventDefault();const err=document.getElementById('err'),btn=document.getElementById('go');err.textContent='';
   const v=id=>document.getElementById(id).value.trim();
@@ -509,7 +515,7 @@ document.getElementById('f').addEventListener('submit',async e=>{
     if(r.ok&&j.url){location.href=j.url;return}
     err.textContent=r.status===409?'Our terms just changed. Please reload the page and review them.':(j.message||'Something went wrong. Please try again.');
   }catch(x){err.textContent='Network error. Please try again.'}
-  btn.disabled=false;btn.textContent='Connect with Square';
+  btn.textContent='Connect with Square';syncGo();
 });
 </script>
 </body>
